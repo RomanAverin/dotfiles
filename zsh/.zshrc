@@ -157,6 +157,10 @@ zinit wait'1' lucid for \
 # Keep Tab for fzf-tab completion; use Ctrl+N to cycle deja suggestions.
 export DEJA_CYCLE_KEY='^N'
 
+# Ghostty can fail to render the whole row when font fallback for U+22B3 fails.
+# Use an ASCII separator for fuzzy suggestions instead of deja's default glyph.
+export DEJA_FUZZY_SEPARATOR='  > '
+
 # Keep Alt+F accepting one suggestion word without sending forward-word through
 # deja and fast-syntax-highlighting's nested wrappers twice.
 _deja_alt_f_forward_word() {
