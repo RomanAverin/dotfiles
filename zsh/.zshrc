@@ -249,6 +249,13 @@ alias show_use_ports="sudo lsof -i -P -n | grep LISTEN"
 alias preview='nvim $(fzf -m --preview="bat --color=always {}")'
 alias zsh-bench='ZSH_BENCHMARK=Yes zsh'
 
+# Console for COM-port
+console() {
+    sudo picocom -b "${2:-9600}" \
+        -f n -y n \
+        --imap '' --omap '' --emap '' \
+        "${1:-/dev/ttyUSB0}"
+}
 # Update all
 alias update_all="sudo dnf upgrade --refresh --assumeyes && flatpak update --assumeyes && flatpak remove --unused"
 
