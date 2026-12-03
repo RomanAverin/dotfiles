@@ -1,0 +1,11 @@
+Herdr Power Tools
+Copyright 2026 Stefano Ginella
+
+Git Diff and Git Panel come from https://github.com/stefanoginella/herdr-powertools
+at revision e1525b0bb5cb3386a3edd50207f01e939a9ad6f9. Both mods are licensed under
+Apache License 2.0. See LICENSE.herdr-powertools.
+
+Local changes to Git Panel
+
+- mod.json adds an Open Git Panel command and sizes its dialog.
+- main.js closes the dialog when a selection opens the diff pane.

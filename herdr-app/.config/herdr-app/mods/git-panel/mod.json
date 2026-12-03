@@ -1,0 +1,50 @@
+{
+  "place": "none",
+  "title": "Git Panel",
+  "overlay": { "kind": "dialog", "width": 780, "height": 0.8 },
+  "palette": [
+    {
+      "title": "Open Git Panel",
+      "command": "mod.open",
+      "args": { "name": "git-panel" },
+      "group": "Git",
+      "words": "diff changes review"
+    },
+    {
+      "title": "Git: Switch Branch",
+      "command": "git-panel.branches",
+      "group": "Git",
+      "words": "checkout refs find"
+    },
+    {
+      "title": "Git: Fetch",
+      "command": "git-panel.fetch",
+      "group": "Git",
+      "words": "remote"
+    },
+    {
+      "title": "Git: Pull",
+      "command": "git-panel.pull",
+      "group": "Git",
+      "words": "remote fast-forward"
+    },
+    {
+      "title": "Git: Push",
+      "command": "git-panel.push",
+      "group": "Git",
+      "words": "remote"
+    },
+    {
+      "title": "Git: Refresh",
+      "command": "git-panel.refresh",
+      "group": "Git",
+      "words": "reload"
+    },
+    {
+      "title": "Git: Write Commit Message",
+      "command": "git-panel.write",
+      "group": "Git",
+      "words": "generate ai commit message"
+    }
+  ]
+}
