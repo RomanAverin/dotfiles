@@ -10,41 +10,19 @@
   "mcp": {
     "chrome-devtools": {
       "type": "local",
-      "command": ["npx", "-y", "chrome-devtools-mcp@latest"]
-    },
-    "serena": {
-      "type": "local",
-      "command": ["serena", "start-mcp-server", "--context=ide"]
-    }
-  },
-  "provider": {
-    "lmstudio": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "LM Studio",
-      "options": {
-        "baseURL": "http://127.0.0.1:1234/v1"
-      },
-      "models": {
-        "ibm/granite-4-h-tiny": {
-          "name": "Granite-4-h-tiny (local)"
-        },
-        "openai/gpt-oss-20b": {
-          "name": "gpt-oss-20b (local)"
-        },
-        "qwen/qwen3-coder-30b": {
-          "name": "qwen3-coder-30b (local)"
-        },
-        "essentialai/rnj-1": {
-          "name": "rnj-1 (local)"
-        },
-        "qwen/qwen3-vl-8b": {
-          "name": "qwen/qwen3-vl-8b (local)"
-        }
-      }
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
     }
   },
   "watcher": {
-    "ignore": ["node_modules/**", "dist/**", ".git/**"]
+    "ignore": [
+      "node_modules/**",
+      "dist/**",
+      ".git/**"
+    ]
   },
   "plugin": [
     "@tarquinen/opencode-dcp@latest"

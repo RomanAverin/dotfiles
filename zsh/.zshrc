@@ -355,3 +355,6 @@ fpath=(~/.zsh/completions $fpath)
 autoload -U compinit && compinit
 
 
+
+# kimi-code
+export PATH="/home/rastler/.kimi-code/bin:$PATH"

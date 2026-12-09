@@ -29,34 +29,10 @@
     ],
     "defaultMode": "default"
   },
+  "model": "opus",
   "fallbackModel": [
     "claude-sonnet-5"
   ],
-  "statusLine": {
-    "type": "command",
-    "command": "bash /home/rastler/.claude/statusline-command.sh"
-  },
-  "enabledPlugins": {
-    "feature-dev@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "clangd-lsp@claude-plugins-official": true,
-    "plugin-dev@claude-plugins-official": true,
-    "chrome-devtools-mcp@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true
-  },
-  "sandbox": {
-    "enabled": true,
-    "autoAllowBashIfSandboxed": true,
-    "network": {
-      "allowedDomains": [
-        "git.cly.pw"
-      ]
-    }
-  },
-  "effortLevel": "high",
-  "tui": "fullscreen",
-  "theme": "dark",
-  "agentPushNotifEnabled": true,
   "hooks": {
     "Stop": [
       {
@@ -88,5 +64,31 @@
         ]
       }
     ]
-  }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash /home/rastler/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "feature-dev@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "clangd-lsp@claude-plugins-official": true,
+    "plugin-dev@claude-plugins-official": true,
+    "chrome-devtools-mcp@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "network": {
+      "allowedDomains": [
+        "git.cly.pw"
+      ]
+    }
+  },
+  "effortLevel": "high",
+  "tui": "fullscreen",
+  "timeFormat": "24-hour",
+  "theme": "dark",
+  "agentPushNotifEnabled": true
 }
