@@ -9,16 +9,12 @@ shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
 command = /usr/bin/zsh -lc 'exec tmux new-session -A -s main'
 
 ### Window
-theme = charleston
+theme = charleston-transparent
 
 window-padding-balance = true
 
 # Let GTK/GNOME restore and manage window size.
 # Fixed window-height/window-width are intentionally removed.
-
-# Transparency + blur
-background-opacity = 0.93
-background-blur = true
 
 unfocused-split-opacity = 1
 
