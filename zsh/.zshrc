@@ -39,6 +39,7 @@ export ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
 # for the oh-my-zsh error search plugins
 mkdir -p "$ZSH_CACHE_DIR/completions"
 (( ${fpath[(Ie)"$ZSH_CACHE_DIR/completions"]} )) || fpath=("$ZSH_CACHE_DIR/completions" $fpath)
+(( ${fpath[(Ie)"$HOME/.zsh/completions"]} )) || fpath=("$HOME/.zsh/completions" $fpath)
 
 # Fix insecure completion directories automatically
 # This prevents "compinit: insecure directories" warnings
@@ -118,6 +119,10 @@ zinit light starship/starship
 # Add in zsh plugins
 zinit ice depth=1
 zinit light zdharma-continuum/history-search-multi-word
+
+# Load fzf before fzf-tab so fzf-tab keeps Tab and falls back to fzf-completion.
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+source <(fzf --zsh)
 zinit light Aloxaf/fzf-tab
 # zinit ice depth=1
 # zinit light jeffreytse/zsh-vi-mode
@@ -181,7 +186,7 @@ _configure_deja_alt_f() {
 
 zinit ice wait"0" lucid depth=1 pick"deja.plugin.zsh" \
     atload'_configure_deja_alt_f'
-zinit light Giammarco-Ferranti/deja
+zinit light geo-fer/deja
 
 # Completion styling
 zstyle ':completion:*:git-checkout:*' sort false # disable sort when completing `git checkout`
@@ -307,10 +312,6 @@ export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS'
   --marker=">" --pointer="⇛" --separator="─" --scrollbar="│"
   --info="right"'
 
-# Set up fzf key bindings and fuzzy completion
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-source <(fzf --zsh)
-
 # Set up zoxide as default cd command
 # eval "$(zoxide init --cmd cd zsh)"
 eval "$(zoxide init zsh)"
@@ -351,8 +352,6 @@ fi
 
 # Codex
 eval "$(codex completion zsh)"
-fpath=(~/.zsh/completions $fpath)
-autoload -U compinit && compinit
 
 
 
