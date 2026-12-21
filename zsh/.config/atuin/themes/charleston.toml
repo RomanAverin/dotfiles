@@ -1,0 +1,6 @@
+[theme]
+name = "charleston"
+parent = "default"
+
+[colors]
+Annotation = "#C5C8D3"

@@ -1,0 +1,8 @@
+[Unit]
+Description=Update Atuin from its stable release channel
+ConditionPathIsExecutable=%h/.local/bin/atuin
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/atuin update
+TimeoutStartSec=5min

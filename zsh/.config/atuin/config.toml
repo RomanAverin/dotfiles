@@ -1,0 +1,33 @@
+auto_sync = false
+update_check = false
+bind_ctrl_r = true
+bind_up_arrow = false
+bind_ai_resume = false
+enter_accept = false
+inline_height = 12
+style = "compact"
+show_help = true
+show_tabs = false
+show_preview = false
+show_numeric_shortcuts = false
+filter_mode = "global"
+store_failed = false
+
+[search]
+filters = ["global", "workspace", "directory"]
+
+[sync]
+mode = "off"
+
+[daemon]
+enabled = false
+autostart = false
+
+[pty_proxy]
+enabled = false
+
+[theme]
+name = "charleston"
+
+[ui]
+columns = ["command"]

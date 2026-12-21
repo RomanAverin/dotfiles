@@ -154,39 +154,39 @@ zinit wait lucid for \
     zsh-users/zsh-completions
 
 zinit wait'1' lucid for \
-    atload'zicdreplay' \
-    zdharma-continuum/fast-syntax-highlighting \
-    # atload'!_zsh_autosuggest_start' \
-    # zsh-users/zsh-autosuggestions
+    atload'zicdreplay' zdharma-continuum/fast-syntax-highlighting
 
-# Keep Tab for fzf-tab completion; use Ctrl+N to cycle deja suggestions.
-export DEJA_CYCLE_KEY='^N'
+if (( $+commands[atuin] )) && [[ ${ZSH_AUTOSUGGEST_ENGINE:-atuin} != deja ]]; then
+    zinit light zsh-users/zsh-autosuggestions
+    eval "$(atuin init zsh)"
+    ZSH_AUTOSUGGEST_STRATEGY=(atuin)
+    bindkey '^N' atuin-search
+    bindkey '^[f' emacs-forward-word
+else
+    export DEJA_CYCLE_KEY='^N'
+    export DEJA_FUZZY_SEPARATOR='  > '
 
-# Ghostty can fail to render the whole row when font fallback for U+22B3 fails.
-# Use an ASCII separator for fuzzy suggestions instead of deja's default glyph.
-export DEJA_FUZZY_SEPARATOR='  > '
+    # Bypass nested forward-word wrappers with Déjà and syntax highlighting.
+    _deja_alt_f_forward_word() {
+        zle .forward-word -- "$@"
+    }
 
-# Keep Alt+F accepting one suggestion word without sending forward-word through
-# deja and fast-syntax-highlighting's nested wrappers twice.
-_deja_alt_f_forward_word() {
-    zle .forward-word -- "$@"
-}
+    _deja_alt_f_partial_accept() {
+        _deja_widget_partial_accept .deja-alt-f-forward-word "$@"
+    }
 
-_deja_alt_f_partial_accept() {
-    _deja_widget_partial_accept .deja-alt-f-forward-word "$@"
-}
+    _configure_deja_alt_f() {
+        zle -N .deja-alt-f-forward-word _deja_alt_f_forward_word
+        zle -N deja-alt-f-partial-accept _deja_alt_f_partial_accept
+        (( ${DEJA_IGNORE_WIDGETS[(Ie)deja-alt-f-partial-accept]} )) || \
+            DEJA_IGNORE_WIDGETS+=(deja-alt-f-partial-accept)
+        bindkey '^[f' deja-alt-f-partial-accept
+    }
 
-_configure_deja_alt_f() {
-    zle -N .deja-alt-f-forward-word _deja_alt_f_forward_word
-    zle -N deja-alt-f-partial-accept _deja_alt_f_partial_accept
-    (( ${DEJA_IGNORE_WIDGETS[(Ie)deja-alt-f-partial-accept]} )) || \
-        DEJA_IGNORE_WIDGETS+=(deja-alt-f-partial-accept)
-    bindkey '^[f' deja-alt-f-partial-accept
-}
-
-zinit ice wait"0" lucid depth=1 pick"deja.plugin.zsh" \
-    atload'_configure_deja_alt_f'
-zinit light geo-fer/deja
+    zinit ice wait"0" lucid depth=1 pick"deja.plugin.zsh" \
+        atload'_configure_deja_alt_f'
+    zinit light geo-fer/deja
+fi
 
 # Completion styling
 zstyle ':completion:*:git-checkout:*' sort false # disable sort when completing `git checkout`
