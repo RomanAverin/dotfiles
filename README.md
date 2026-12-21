@@ -7,7 +7,7 @@
 ## **Install some packages (Fedora)**
 
 ```bash
-sudo dnf install htop fd-find fzf zoxide ripgrep golang zsh git
+sudo dnf install htop fd-find fzf zoxide ripgrep golang zsh git curl stow
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh # Rust installation
 cargo install tlrc
 ```
@@ -22,6 +22,25 @@ stow tmux vim startship zsh
 ### Zsh PATH
 
 Keep static `PATH` setup in `zsh/.zshenv`, not `.zshrc`, so every zsh invocation sees it. Login shells initialize the selected Node.js version through `fnm` in `zsh/.zprofile`; restart the tmux server after changing that environment.
+
+### Atuin on another computer
+
+From the dotfiles checkout, install Atuin in `~/.local/bin` and apply the zsh package. The dotfiles configure Atuin for local history with sync disabled.
+
+```bash
+curl --proto '=https' --tlsv1.2 -fsSL \
+  https://github.com/atuinsh/atuin/releases/latest/download/atuin-installer.sh \
+  | ATUIN_INSTALL_DIR="$HOME/.local/bin" ATUIN_NO_MODIFY_PATH=1 sh
+stow --restow --no-folding zsh
+exec zsh
+```
+
+In the new shell, run `atuin import zsh` once if you want to keep your existing history. For weekly updates on Linux with systemd, enable the user timer.
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now atuin-update.timer
+```
 
 ## Neovim configurations in a separate repository
 
