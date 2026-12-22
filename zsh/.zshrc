@@ -156,36 +156,18 @@ zinit wait lucid for \
 zinit wait'1' lucid for \
     atload'zicdreplay' zdharma-continuum/fast-syntax-highlighting
 
-if (( $+commands[atuin] )) && [[ ${ZSH_AUTOSUGGEST_ENGINE:-atuin} != deja ]]; then
+if (( $+commands[atuin] )); then
     zinit light zsh-users/zsh-autosuggestions
     eval "$(atuin init zsh)"
     ZSH_AUTOSUGGEST_STRATEGY=(atuin)
     bindkey '^N' atuin-search
-    bindkey '^[f' emacs-forward-word
-else
-    export DEJA_CYCLE_KEY='^N'
-    export DEJA_FUZZY_SEPARATOR='  > '
 
-    # Bypass nested forward-word wrappers with Déjà and syntax highlighting.
-    _deja_alt_f_forward_word() {
-        zle .forward-word -- "$@"
+    # Keep partial acceptance out of the word-motion widget wrapper chain.
+    _atuin_alt_f_partial_accept() {
+        _zsh_autosuggest_widget_partial_accept .emacs-forward-word "$@"
     }
-
-    _deja_alt_f_partial_accept() {
-        _deja_widget_partial_accept .deja-alt-f-forward-word "$@"
-    }
-
-    _configure_deja_alt_f() {
-        zle -N .deja-alt-f-forward-word _deja_alt_f_forward_word
-        zle -N deja-alt-f-partial-accept _deja_alt_f_partial_accept
-        (( ${DEJA_IGNORE_WIDGETS[(Ie)deja-alt-f-partial-accept]} )) || \
-            DEJA_IGNORE_WIDGETS+=(deja-alt-f-partial-accept)
-        bindkey '^[f' deja-alt-f-partial-accept
-    }
-
-    zinit ice wait"0" lucid depth=1 pick"deja.plugin.zsh" \
-        atload'_configure_deja_alt_f'
-    zinit light geo-fer/deja
+    zle -N .atuin-alt-f-partial-accept _atuin_alt_f_partial_accept
+    bindkey '^[f' .atuin-alt-f-partial-accept
 fi
 
 # Completion styling
