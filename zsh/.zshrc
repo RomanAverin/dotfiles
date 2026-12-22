@@ -1,17 +1,3 @@
-# ============================================================================
-# ZSH Benchmark Configuration (Optional)
-# ============================================================================
-# Uncomment the line below to enable startup benchmarking
-# export ZSH_BENCHMARK="Yes"
-
-
-# Benchmark initialization (only if enabled)
-if [[ "$ZSH_BENCHMARK" == "Yes" ]]; then
-    zmodload zsh/datetime
-    zmodload zsh/zprof 2>/dev/null
-    typeset -g _zsh_load_start=$EPOCHREALTIME
-fi
-
 # A non-login interactive shell skips .zprofile, so initialize its fnm
 # multishell here. Also recover from an inherited path that became stale, for
 # example when attaching to a tmux server left over from an earlier session.
@@ -238,7 +224,6 @@ alias flushdns="sudo systemd-resolve --flush-caches"
 alias compose="podman-compose"
 alias show_use_ports="sudo lsof -i -P -n | grep LISTEN"
 alias preview='nvim $(fzf -m --preview="bat --color=always {}")'
-alias zsh-bench='ZSH_BENCHMARK=Yes zsh'
 
 # Console for COM-port
 console() {
@@ -311,25 +296,6 @@ if [ -f '$HOME/yandex-cloud/completion.zsh.inc' ]; then source '$HOME/yandex-clo
 # Load explicitly because the interactive shell normally runs inside tmux.
 if [[ -n "$GHOSTTY_RESOURCES_DIR" ]]; then
     source "$GHOSTTY_RESOURCES_DIR/shell-integration/zsh/ghostty-integration"
-fi
-
-# ============================================================================
-# ZSH Benchmark Report (if enabled)
-# ============================================================================
-if [[ "$ZSH_BENCHMARK" == "Yes" ]]; then
-    # Capture end time immediately to avoid measuring benchmark code itself
-    typeset -g _zsh_load_end=$EPOCHREALTIME
-    typeset -g total_ms=$(( (_zsh_load_end - _zsh_load_start) * 1000 ))
-
-    # Source benchmark UI module
-    local BENCH_UI="${${(%):-%x}:A:h}/benchmark.zsh"
-    [[ -r "$BENCH_UI" ]] && source "$BENCH_UI" || \
-        printf "\n⚠️  Benchmark enabled but UI not found at: %s\n" "$BENCH_UI"
-
-    # Ask user whether to close the benchmark session
-    local _bench_reply
-    read -r "?Close benchmark session? [Y/n] " _bench_reply
-    [[ -z "$_bench_reply" || "$_bench_reply" =~ ^[Yy]$ ]] && exit
 fi
 
 # Codex
