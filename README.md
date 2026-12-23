@@ -15,7 +15,8 @@ cargo install tlrc
 ## Install a dotfiles
 
 ```
-stow tmux vim startship zsh
+stow tmux vim starship zsh
+stow --no-folding atuin
 
 ```
 
@@ -25,15 +26,17 @@ Keep static `PATH` setup in `zsh/.zshenv`, not `.zshrc`, so every zsh invocation
 
 ### Atuin on another computer
 
-From the dotfiles checkout, install Atuin in `~/.local/bin` and apply the zsh package. The dotfiles configure Atuin for local history with sync disabled.
+From the dotfiles checkout, install Atuin in `~/.local/bin` and apply the `zsh` and `atuin` packages. The dotfiles configure Atuin for local history with sync disabled.
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL \
   https://github.com/atuinsh/atuin/releases/latest/download/atuin-installer.sh \
   | ATUIN_INSTALL_DIR="$HOME/.local/bin" ATUIN_NO_MODIFY_PATH=1 sh
-stow --restow --no-folding zsh
+stow --restow --no-folding --target="$HOME" zsh atuin
 exec zsh
 ```
+
+If you previously installed Atuin through the `zsh` package, run `stow --no-folding --target="$HOME" atuin` to update the existing links. If the update timer was already enabled, run `systemctl --user enable --force atuin-update.timer` to update its enablement link.
 
 In the new shell, run `atuin import zsh` once if you want to keep your existing history. For weekly updates on Linux with systemd, enable the user timer.
 
